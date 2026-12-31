@@ -1,0 +1,15 @@
+# Optional: docker compose up --build  ->  http://localhost:8000/
+# Not tested where this project was built (no Docker daemon available there);
+# plain Python is the supported path, see README.
+services:
+  app-support:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - app-data:/data
+    environment:
+      APP_DB_PATH: /data/app_support.db
+
+volumes:
+  app-data:
